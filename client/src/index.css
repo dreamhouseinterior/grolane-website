@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ BRAND TOKENS: change colours only here ============ */
+:root {
+  --ink: #070a12;            /* page / header background */
+  --surface: #0e1322;        /* cards, dropdowns */
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #f4f1ea;           /* main text on dark */
+  --muted: #9aa3b8;          /* secondary text on dark */
+  --gold-1: #f0d9a0;         /* accent light */
+  --gold-2: #c9973f;         /* accent dark */
+  --gold-grad: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+
+  /* text sizing, adjusted per language below */
+  --nav-fs: 14px;
+  --nav-lh: 1.2;
+  --nav-gap: 0.25rem;
+}
+
+/* ============ LANGUAGE-AWARE TYPOGRAPHY ============
+   Indic scripts have taller glyphs and longer words than English,
+   so they get a smaller size, more line-height, and their own font. */
+html[lang='hi'] { --nav-fs: 14px;   --nav-lh: 1.5; }
+html[lang='kn'] { --nav-fs: 13px;   --nav-lh: 1.55; --nav-gap: 0.1rem; }
+html[lang='te'] { --nav-fs: 13px;   --nav-lh: 1.55; --nav-gap: 0.1rem; }
+html[lang='ta'] { --nav-fs: 12.5px; --nav-lh: 1.6;  --nav-gap: 0; }
+
+html[lang='hi'] body, html[lang='hi'] .font-heading { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+html[lang='kn'] body, html[lang='kn'] .font-heading { font-family: 'Noto Sans Kannada', 'Inter', sans-serif; }
+html[lang='ta'] body, html[lang='ta'] .font-heading { font-family: 'Noto Sans Tamil', 'Inter', sans-serif; }
+html[lang='te'] body, html[lang='te'] .font-heading { font-family: 'Noto Sans Telugu', 'Inter', sans-serif; }
+
+/* Big headings: scale down automatically for Indic languages */
+html[lang='hi'] h1, html[lang='kn'] h1, html[lang='ta'] h1, html[lang='te'] h1 {
+  font-size: clamp(1.75rem, 4.2vw, 3rem) !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+}
+html[lang='hi'] h2, html[lang='kn'] h2, html[lang='ta'] h2, html[lang='te'] h2 {
+  font-size: clamp(1.4rem, 3vw, 2.1rem) !important;
+  line-height: 1.4 !important;
+}
+
+body { @apply font-sans text-slate-600 bg-white antialiased; }
+h1, h2, h3, h4 { @apply font-heading text-slate-900; }
+.dark-section h1, .dark-section h2, .dark-section h3 { color: #fff; }
+
+:focus-visible { outline: 2px solid var(--gold-1); outline-offset: 3px; }
+
+.mesh {
+  background:
+    radial-gradient(55% 45% at 85% 0%, rgba(201, 151, 63, 0.18), transparent 70%),
+    radial-gradient(45% 45% at 0% 100%, rgba(80, 90, 160, 0.20), transparent 70%),
+    var(--ink);
+}
+
+/* gradient-border CTA button */
+.btn-gold {
+  background: var(--gold-grad);
+  color: #1a1204;
+  font-weight: 600;
+  box-shadow: 0 6px 24px -6px rgba(201, 151, 63, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-gold:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -6px rgba(201, 151, 63, 0.7), inset 0 1px 0 rgba(255,255,255,.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ================= 3D + animation helpers ================= */
+@keyframes rise   { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes pop    { 0% { opacity: 0; transform: scale(.6); } 70% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes draw   { to { stroke-dashoffset: 0; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes grow   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes growy  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes spin   { to { transform: rotate(360deg); } }
+
+.a-rise  { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+.a-pop   { animation: pop .5s cubic-bezier(.2,.9,.3,1.3) both; }
+.a-float { animation: floaty 6s ease-in-out infinite; }
+.a-grow  { transform-origin: left; animation: grow 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.a-growy { transform-origin: bottom; animation: growy 1s cubic-bezier(.2,.8,.2,1) both; }
+.a-spin  { animation: spin 22s linear infinite; }
+.a-draw  { stroke-dasharray: var(--len, 300); stroke-dashoffset: var(--len, 300); animation: draw 1.4s ease forwards; }
+
+.preserve-3d { transform-style: preserve-3d; }
+.num-outline { -webkit-text-stroke: 1px rgba(240, 217, 160, .6); color: transparent; }
+.glass {
+  background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+.grid-plate {
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@media (min-width: 1024px) { .tilt-card { transform: perspective(1200px) rotateY(-6deg) rotateX(3deg); } }
+
+.eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .08em; }
+html[lang='hi'] .eyebrow, html[lang='kn'] .eyebrow, html[lang='ta'] .eyebrow, html[lang='te'] .eyebrow {
+  font-family: inherit; font-size: 12px; letter-spacing: 0;
+}
+html[lang='hi'] h3, html[lang='kn'] h3, html[lang='ta'] h3, html[lang='te'] h3 { line-height: 1.45; }
+
+@media (prefers-reduced-motion: reduce) { .a-draw { stroke-dashoffset: 0 !important; } }
