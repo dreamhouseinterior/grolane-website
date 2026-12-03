@@ -109,3 +109,26 @@ html[lang='hi'] .eyebrow, html[lang='kn'] .eyebrow, html[lang='ta'] .eyebrow, ht
 html[lang='hi'] h3, html[lang='kn'] h3, html[lang='ta'] h3, html[lang='te'] h3 { line-height: 1.45; }
 
 @media (prefers-reduced-motion: reduce) { .a-draw { stroke-dashoffset: 0 !important; } }
+
+/* ===== industry preview animations ===== */
+@keyframes flip   { to { transform: rotateY(360deg); } }
+@keyframes ripple { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes blink  { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes drawl  { 0% { stroke-dashoffset: var(--len, 300); } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes growl  { 0% { transform: scaleX(0); } 55%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes hop {
+  0%, 12%  { transform: translateX(0); }
+  42%, 58% { transform: translateX(calc(100% + 24px)); }
+  88%, 100% { transform: translateX(calc(200% + 48px)); }
+}
+.a-flip   { animation: flip 6s linear infinite; }
+.a-ripple { animation: ripple 2s ease-out infinite; }
+.a-blink  { animation: blink 1.8s ease-in-out infinite; }
+.a-drawl  { stroke-dasharray: var(--len, 300); animation: drawl 4s ease-in-out infinite; }
+.a-growl  { transform-origin: left; animation: growl 4s ease-in-out infinite; }
+.a-hop    { animation: hop 6s ease-in-out infinite alternate; }
+
+/* ===== scrolling tech strip ===== */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.a-marquee { width: max-content; animation: marquee 30s linear infinite; }
+.a-marquee:hover { animation-play-state: paused; }

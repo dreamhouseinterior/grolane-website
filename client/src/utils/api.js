@@ -12,4 +12,5 @@ async function request(path, options = {}) {
 export const api = {
   createEnquiry: (body) => request('/enquiries', { method: 'POST', body: JSON.stringify(body) }),
   trackEnquiry: (body) => request('/enquiries/track', { method: 'POST', body: JSON.stringify(body) }),
+  getProjects: () => request('/projects'),
 };
