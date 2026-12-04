@@ -4,16 +4,15 @@
 
 /* ============ BRAND TOKENS: change colours only here ============ */
 :root {
-  --ink: #070a12;            /* page / header background */
-  --surface: #0e1322;        /* cards, dropdowns */
-  --line: rgba(255, 255, 255, 0.09);
-  --text: #f4f1ea;           /* main text on dark */
-  --muted: #9aa3b8;          /* secondary text on dark */
-  --gold-1: #f0d9a0;         /* accent light */
-  --gold-2: #c9973f;         /* accent dark */
+  --ink: #07142b;            /* page / header background (logo navy, darkened) */
+  --surface: #0c1a33;
+  --line: rgba(255, 255, 255, 0.10);
+  --text: #f4f6fb;
+  --muted: #9fb0cc;
+  --gold-1: #ff8a4c;         /* accent light (name kept so no component changes) */
+  --gold-2: #ff5a0f;         /* your logo orange */
   --gold-grad: linear-gradient(135deg, var(--gold-1), var(--gold-2));
 
-  /* text sizing, adjusted per language below */
   --nav-fs: 14px;
   --nav-lh: 1.2;
   --nav-gap: 0.25rem;
@@ -51,15 +50,15 @@ h1, h2, h3, h4 { @apply font-heading text-slate-900; }
 
 .mesh {
   background:
-    radial-gradient(55% 45% at 85% 0%, rgba(201, 151, 63, 0.18), transparent 70%),
-    radial-gradient(45% 45% at 0% 100%, rgba(80, 90, 160, 0.20), transparent 70%),
+    radial-gradient(55% 45% at 85% 0%, rgba(255, 90, 15, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 0% 100%, rgba(40, 80, 170, 0.22), transparent 70%),
     var(--ink);
 }
 
 /* gradient-border CTA button */
 .btn-gold {
   background: var(--gold-grad);
-  color: #1a1204;
+  color: #07142b;
   font-weight: 600;
   box-shadow: 0 6px 24px -6px rgba(201, 151, 63, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -132,3 +131,10 @@ html[lang='hi'] h3, html[lang='kn'] h3, html[lang='ta'] h3, html[lang='te'] h3 {
 @keyframes marquee { to { transform: translateX(-50%); } }
 .a-marquee { width: max-content; animation: marquee 30s linear infinite; }
 .a-marquee:hover { animation-play-state: paused; }
+
+/* stop sideways scrolling on phones (clip keeps sticky headers working) */
+html, body { overflow-x: clip; max-width: 100%; }
+@supports not (overflow-x: clip) { body { overflow-x: hidden; } }
+
+/* grid children may shrink instead of stretching their column */
+.grid > * { min-width: 0; }

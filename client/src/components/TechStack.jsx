@@ -13,7 +13,7 @@ export default function TechStack({ title }) {
             <li
               key={i}
               aria-hidden={i >= TECH.length}
-              className="shrink-0 rounded-full border border-[rgba(240,217,160,.35)] bg-white/[0.04] px-7 py-3.5 font-mono text-sm text-[var(--text)]"
+              className="shrink-0 rounded-full border border-[rgba(255,138,76,.35)] bg-white/[0.04] px-7 py-3.5 font-mono text-sm text-[var(--text)]"
             >
               {x}
             </li>

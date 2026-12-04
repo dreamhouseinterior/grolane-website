@@ -18,7 +18,7 @@ export default function Quality() {
   const ActiveIcon = PILLARS[a];
 
   return (
-    <section className="bg-[#0a0f1c] py-24 overflow-hidden">
+    <section className="bg-[#081327] py-24 overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 grid lg:grid-cols-2 gap-14 items-center">
         <div>
           <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight text-[var(--text)] max-w-xl">{t('quality.title')}</h2>
@@ -36,12 +36,12 @@ export default function Quality() {
                   onClick={() => setA(i)}
                   aria-pressed={on}
                   className={`relative w-full overflow-hidden rounded-2xl border p-5 text-left transition-all duration-500 ${
-                    on ? 'border-[rgba(240,217,160,.55)] bg-white/[0.06]' : 'border-[var(--line)] bg-white/[0.02] hover:bg-white/[0.04]'
+                    on ? 'border-[rgba(255,138,76,.55)] bg-white/[0.06]' : 'border-[var(--line)] bg-white/[0.02] hover:bg-white/[0.04]'
                   }`}
                 >
                   <div className="flex items-start gap-4">
                     <span
-                      className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-colors ${on ? 'text-[#1a1204]' : 'bg-white/10 text-[var(--gold-1)]'}`}
+                      className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-colors ${on ? 'text-[#07142b]' : 'bg-white/10 text-[var(--gold-1)]'}`}
                       style={on ? { background: 'var(--gold-grad)' } : undefined}
                     >
                       <Icon size={22} aria-hidden />
@@ -62,7 +62,7 @@ export default function Quality() {
 
         {/* 3D isometric stack */}
         <div className="relative h-[480px] grid place-items-center" style={{ perspective: '1300px' }} aria-hidden>
-          <div className="absolute h-72 w-72 rounded-full blur-3xl" style={{ background: 'rgba(201,151,63,.14)' }} />
+          <div className="absolute h-72 w-72 rounded-full blur-3xl" style={{ background: 'rgba(255,90,15,.14)' }} />
           <div className="preserve-3d relative" style={{ width: 260, height: 260, transform: 'rotateX(58deg) rotateZ(-38deg) translateY(40px)' }}>
             <div className="absolute inset-0 rounded-3xl" style={{ transform: 'translateZ(-30px)', background: 'rgba(0,0,0,.55)', filter: 'blur(26px)' }} />
             {[0, 1, 2].map((i) => {
@@ -73,9 +73,9 @@ export default function Quality() {
                   className="grid-plate absolute inset-0 rounded-3xl transition-all duration-700 ease-out"
                   style={{
                     transform: `translateZ(${i * 74 + (on ? 38 : 0)}px)`,
-                    backgroundColor: on ? 'rgba(201,151,63,.24)' : 'rgba(14,19,34,.88)',
-                    border: `1px solid ${on ? 'rgba(240,217,160,.95)' : 'rgba(255,255,255,.16)'}`,
-                    boxShadow: on ? '0 0 70px rgba(240,217,160,.38), inset 0 0 40px rgba(240,217,160,.15)' : 'inset 0 0 30px rgba(255,255,255,.03)',
+                    backgroundColor: on ? 'rgba(255,90,15,.24)' : 'rgba(14,19,34,.88)',
+                    border: `1px solid ${on ? 'rgba(255,138,76,.95)' : 'rgba(255,255,255,.16)'}`,
+                    boxShadow: on ? '0 0 70px rgba(255,138,76,.38), inset 0 0 40px rgba(255,138,76,.15)' : 'inset 0 0 30px rgba(255,255,255,.03)',
                   }}
                 >
                   <span className="absolute left-4 top-4 h-2 w-2 rounded-full" style={{ background: on ? 'var(--gold-1)' : 'rgba(255,255,255,.3)' }} />
@@ -85,7 +85,7 @@ export default function Quality() {
             })}
           </div>
 
-          <div key={a} className="a-pop absolute right-2 top-10 flex items-center gap-2 rounded-full border border-[rgba(240,217,160,.5)] bg-[#0e1322] px-4 py-2 shadow-xl">
+          <div key={a} className="a-pop absolute right-2 top-10 flex items-center gap-2 rounded-full border border-[rgba(255,138,76,.5)] bg-[#0c1a33] px-4 py-2 shadow-xl">
             <ActiveIcon size={16} className="text-[var(--gold-1)]" />
             <span className="text-sm font-semibold leading-snug text-[var(--text)]">{t(`quality.p${a + 1}`)}</span>
           </div>

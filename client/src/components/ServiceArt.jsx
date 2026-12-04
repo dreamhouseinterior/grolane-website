@@ -69,9 +69,9 @@ const Crm = () => (
 const Fintech = () => (
   <>
     <div className="a-float absolute left-[8%] top-[10%] h-[34%] w-[46%] rounded-2xl p-3" style={gold}>
-      <div className="h-4 w-6 rounded bg-[#1a1204]/35" />
-      <div className="mt-3 h-2 w-3/4 rounded bg-[#1a1204]/40" />
-      <div className="mt-2 h-2 w-1/2 rounded bg-[#1a1204]/30" />
+      <div className="h-4 w-6 rounded bg-[#07142b]/35" />
+      <div className="mt-3 h-2 w-3/4 rounded bg-[#07142b]/40" />
+      <div className="mt-2 h-2 w-1/2 rounded bg-[#07142b]/30" />
     </div>
     <span className="absolute right-[14%] top-[16%] grid h-12 w-12 place-items-center">
       <i className="a-ripple absolute inset-0 rounded-full border border-[var(--gold-1)]" />
@@ -106,7 +106,7 @@ export default function ServiceArt({ id, className = '' }) {
   const Art = ARTS[id];
   if (!s || !Art) return null;
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ background: `radial-gradient(70% 90% at 80% 10%, rgba(${s.glow},.28), transparent 70%), #0e1322` }} aria-hidden>
+    <div className={`relative overflow-hidden ${className}`} style={{ background: `radial-gradient(70% 90% at 80% 10%, rgba(${s.glow},.28), transparent 70%), #0c1a33` }} aria-hidden>
       <div className="grid-plate absolute inset-0 opacity-30" />
       <div className="absolute inset-0"><Art /></div>
     </div>

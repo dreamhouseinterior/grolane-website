@@ -36,10 +36,10 @@ function Tile({ I, label, on, onClick }) {
       onClick={onClick}
       aria-pressed={on}
       className={`relative flex flex-col items-start gap-3 rounded-2xl border p-4 text-left transition-all duration-300 hover:-translate-y-1 ${
-        on ? 'border-[var(--gold-1)] bg-[#c9973f]/15 shadow-[0_0_40px_-10px_rgba(240,217,160,.55)]' : 'border-[var(--line)] bg-white/[0.03] hover:border-white/30'
+        on ? 'border-[var(--gold-1)] bg-[#ff5a0f]/15 shadow-[0_0_40px_-10px_rgba(255,138,76,.55)]' : 'border-[var(--line)] bg-white/[0.03] hover:border-white/30'
       }`}
     >
-      <span className={`grid h-10 w-10 place-items-center rounded-xl ${on ? 'text-[#1a1204]' : 'bg-white/10 text-[var(--gold-1)]'}`} style={on ? { background: 'var(--gold-grad)' } : undefined}>
+      <span className={`grid h-10 w-10 place-items-center rounded-xl ${on ? 'text-[#07142b]' : 'bg-white/10 text-[var(--gold-1)]'}`} style={on ? { background: 'var(--gold-grad)' } : undefined}>
         <I size={20} aria-hidden />
       </span>
       <span className="text-sm font-semibold leading-snug text-[var(--text)]">{label}</span>
@@ -66,7 +66,7 @@ export default function ScopeBuilder() {
   const send = () => nav('/contact', { state: { projectType: platform.v, scopeSummary: summary } });
 
   return (
-    <section className="bg-[#0a0f1c] py-24 overflow-hidden">
+    <section className="bg-[#081327] py-24 overflow-hidden">
       <div className="mx-auto max-w-7xl px-5">
         <h2 className="max-w-2xl text-3xl font-extrabold leading-tight text-[var(--text)] sm:text-4xl">{t('scope.title')}</h2>
         <p className="mt-4 max-w-xl leading-relaxed text-[var(--muted)]">{t('scope.sub')}</p>
@@ -149,8 +149,8 @@ export default function ScopeBuilder() {
             </div>
 
             <div className="relative mx-auto mt-6 grid h-44 w-44 place-items-center">
-              <span className="a-spin absolute inset-0 rounded-full border border-dashed" style={{ borderColor: 'rgba(240,217,160,.4)' }} />
-              <span className="absolute inset-5 rounded-full" style={{ background: 'radial-gradient(circle, rgba(240,217,160,.18), transparent 70%)' }} />
+              <span className="a-spin absolute inset-0 rounded-full border border-dashed" style={{ borderColor: 'rgba(255,138,76,.4)' }} />
+              <span className="absolute inset-5 rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,138,76,.18), transparent 70%)' }} />
               {platform ? (
                 <platform.I key={platform.k} size={46} className="a-pop text-[var(--gold-1)]" aria-hidden />
               ) : (
@@ -159,7 +159,7 @@ export default function ScopeBuilder() {
               {modules.map((m, i) => {
                 const deg = (360 / modules.length) * i - 90;
                 return (
-                  <span key={m.k} className="a-pop absolute left-1/2 top-1/2 grid h-9 w-9 place-items-center rounded-full border border-[rgba(240,217,160,.5)] bg-[#0e1322] text-[var(--gold-1)]"
+                  <span key={m.k} className="a-pop absolute left-1/2 top-1/2 grid h-9 w-9 place-items-center rounded-full border border-[rgba(255,138,76,.5)] bg-[#0c1a33] text-[var(--gold-1)]"
                     style={{ margin: '-18px 0 0 -18px', transform: `rotate(${deg}deg) translate(88px) rotate(${-deg}deg)` }}>
                     <m.I size={16} aria-hidden />
                   </span>

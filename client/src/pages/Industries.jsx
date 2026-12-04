@@ -67,7 +67,7 @@ export default function Industries() {
                   type="button"
                   onClick={() => pick(i)}
                   aria-pressed={on}
-                  className={`absolute inset-0 flex flex-col justify-between rounded-3xl border p-5 text-left transition-[opacity,border-color,box-shadow] duration-700 ${on ? 'border-[rgba(240,217,160,.8)] opacity-100' : 'border-[var(--line)] opacity-55 hover:opacity-90'}`}
+                  className={`absolute inset-0 flex flex-col justify-between rounded-3xl border p-5 text-left transition-[opacity,border-color,box-shadow] duration-700 ${on ? 'border-[rgba(255,138,76,.8)] opacity-100' : 'border-[var(--line)] opacity-55 hover:opacity-90'}`}
                   style={{
                     transform: `rotateY(${i * STEP}deg) translateZ(${RADIUS}px)`,
                     backfaceVisibility: 'hidden',
@@ -75,7 +75,7 @@ export default function Industries() {
                     boxShadow: on ? `0 0 60px -10px rgba(${it.glow},.7)` : 'none',
                   }}
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl text-[#1a1204]" style={{ background: 'var(--gold-grad)' }}>
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl text-[#07142b]" style={{ background: 'var(--gold-grad)' }}>
                     <it.Icon size={24} aria-hidden />
                   </span>
                   <span className="text-lg font-bold leading-snug text-[var(--text)]">{t(`ind.${it.id}.t`)}</span>
@@ -94,7 +94,7 @@ export default function Industries() {
               type="button"
               onClick={() => pick(i)}
               aria-pressed={i === active}
-              className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm leading-snug ${i === active ? 'border-transparent text-[#1a1204]' : 'border-[var(--line)] text-[var(--text)]'}`}
+              className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm leading-snug ${i === active ? 'border-transparent text-[#07142b]' : 'border-[var(--line)] text-[var(--text)]'}`}
               style={i === active ? { background: 'var(--gold-grad)' } : undefined}
             >
               <it.Icon size={15} aria-hidden /> {t(`ind.${it.id}.t`)}
@@ -104,7 +104,7 @@ export default function Industries() {
       </section>
 
       {/* selected industry detail */}
-      <section className="bg-[#0a0f1c] py-16 lg:py-20">
+      <section className="bg-[#081327] py-16 lg:py-20">
         <div key={ind.id} className="a-rise mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-2">
           <div className="tilt-card overflow-hidden rounded-3xl border border-[var(--line)] shadow-2xl shadow-black/50">
             <IndustryArt id={ind.id} className="h-64 w-full sm:h-80" />
@@ -136,7 +136,7 @@ export default function Industries() {
           <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-[var(--muted)]">{t('ind.otherD')}</p>
           <ul className="mt-8 flex flex-wrap justify-center gap-2.5">
             {t('ind.otherList').split('|').map((x, i) => (
-              <li key={x} className="a-pop rounded-full border border-[rgba(240,217,160,.4)] px-4 py-2 text-sm leading-snug text-[var(--text)]" style={{ animationDelay: `${i * 0.08}s` }}>{x}</li>
+              <li key={x} className="a-pop rounded-full border border-[rgba(255,138,76,.4)] px-4 py-2 text-sm leading-snug text-[var(--text)]" style={{ animationDelay: `${i * 0.08}s` }}>{x}</li>
             ))}
           </ul>
           <Link to="/contact" className="btn-gold mt-10 inline-flex items-center gap-2 rounded-full px-8 py-4 leading-snug">

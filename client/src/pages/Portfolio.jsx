@@ -34,10 +34,10 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section className="bg-[#0a0f1c] py-14 lg:py-16">
+      <section className="bg-[#081327] py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-5">
           {!hasReal && (
-            <p className="flex items-start gap-3 rounded-2xl border border-[rgba(240,217,160,.3)] bg-[#c9973f]/10 p-4 text-sm leading-relaxed text-[var(--text)]">
+            <p className="flex items-start gap-3 rounded-2xl border border-[rgba(255,138,76,.3)] bg-[#ff5a0f]/10 p-4 text-sm leading-relaxed text-[var(--text)]">
               <Info size={18} className="mt-0.5 shrink-0 text-[var(--gold-1)]" aria-hidden />
               {t('work.notice')}
             </p>
@@ -51,7 +51,7 @@ export default function Portfolio() {
                 role="tab"
                 aria-selected={filter === f}
                 onClick={() => setFilter(f)}
-                className={`rounded-full border px-4 py-2 text-sm leading-snug transition-colors ${filter === f ? 'border-transparent text-[#1a1204]' : 'border-[var(--line)] text-[var(--text)] hover:bg-white/5'}`}
+                className={`rounded-full border px-4 py-2 text-sm leading-snug transition-colors ${filter === f ? 'border-transparent text-[#07142b]' : 'border-[var(--line)] text-[var(--text)] hover:bg-white/5'}`}
                 style={filter === f ? { background: 'var(--gold-grad)' } : undefined}
               >
                 {t(`work.f.${f}`)}
@@ -62,7 +62,7 @@ export default function Portfolio() {
           <div key={filter} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {hasReal
               ? real.map((p, i) => (
-                  <article key={p._id || p.slug} className="a-rise group overflow-hidden rounded-3xl border border-[var(--line)] bg-[#0e1322] transition-all duration-500 hover:-translate-y-1.5 hover:border-[rgba(240,217,160,.5)]" style={{ animationDelay: `${i * 0.06}s` }}>
+                  <article key={p._id || p.slug} className="a-rise group overflow-hidden rounded-3xl border border-[var(--line)] bg-[#0c1a33] transition-all duration-500 hover:-translate-y-1.5 hover:border-[rgba(255,138,76,.5)]" style={{ animationDelay: `${i * 0.06}s` }}>
                     <div className="relative h-52 bg-white/5">
                       {p.coverImage && <img src={p.coverImage} alt={p.title} loading="lazy" className="h-full w-full object-cover" />}
                       <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-[11px] leading-snug text-[var(--gold-1)] backdrop-blur">{t('work.client')}</span>
@@ -74,7 +74,7 @@ export default function Portfolio() {
                   </article>
                 ))
               : reference.map((it, i) => (
-                  <article key={it.id} className="a-rise group overflow-hidden rounded-3xl border border-[var(--line)] bg-[#0e1322] transition-all duration-500 hover:-translate-y-1.5 hover:border-[rgba(240,217,160,.5)]" style={{ animationDelay: `${i * 0.06}s` }}>
+                  <article key={it.id} className="a-rise group overflow-hidden rounded-3xl border border-[var(--line)] bg-[#0c1a33] transition-all duration-500 hover:-translate-y-1.5 hover:border-[rgba(255,138,76,.5)]" style={{ animationDelay: `${i * 0.06}s` }}>
                     <div className="relative">
                       <IndustryArt id={it.id} className="h-52 w-full" />
                       <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-[11px] leading-snug text-[var(--gold-1)] backdrop-blur">{t('work.ref')}</span>

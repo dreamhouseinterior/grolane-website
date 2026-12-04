@@ -22,10 +22,10 @@ function InfoRow({ Icon, label, href, external, children, missingText }) {
       <div className="rounded-2xl border border-dashed border-white/20 p-4 text-sm leading-snug text-[var(--muted)]">{label}: {missingText}</div>
     ) : null;
   }
-  const cls = 'group flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-white/[0.03] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(240,217,160,.5)] hover:bg-white/[0.06]';
+  const cls = 'group flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-white/[0.03] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgba(255,138,76,.5)] hover:bg-white/[0.06]';
   const body = (
     <>
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-[#1a1204]" style={{ background: 'var(--gold-grad)' }}>
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-[#07142b]" style={{ background: 'var(--gold-grad)' }}>
         <Icon size={20} aria-hidden />
       </span>
       <span className="min-w-0">
@@ -83,7 +83,7 @@ export default function Contact() {
     <>
       {/* header */}
       <section className="mesh dark-section relative overflow-hidden">
-        <span className="a-spin pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-dashed" style={{ borderColor: 'rgba(240,217,160,.2)' }} aria-hidden />
+        <span className="a-spin pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-dashed" style={{ borderColor: 'rgba(255,138,76,.2)' }} aria-hidden />
         <div className="relative mx-auto max-w-7xl px-5 py-20 lg:py-24">
           <span className="eyebrow inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/5 px-3.5 py-1.5 text-[var(--gold-1)]">
             <i className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--gold-1)]" />
@@ -94,7 +94,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="bg-[#0a0f1c] py-16 lg:py-20">
+      <section className="bg-[#081327] py-16 lg:py-20">
         <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 lg:grid-cols-[.85fr_1.15fr]">
           {/* LEFT: details + on-site offer */}
           <div className="space-y-6">
@@ -116,19 +116,19 @@ export default function Contact() {
             </div>
 
             {/* team at your location */}
-            <div className="relative overflow-hidden rounded-3xl border border-[rgba(240,217,160,.4)] p-6 sm:p-7" style={{ background: 'linear-gradient(160deg, rgba(201,151,63,.16), rgba(255,255,255,.02))' }}>
-              <span className="a-spin pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full border border-dashed" style={{ borderColor: 'rgba(240,217,160,.3)' }} aria-hidden />
-              <span className="relative grid h-11 w-11 place-items-center rounded-xl text-[#1a1204]" style={{ background: 'var(--gold-grad)' }}>
+            <div className="relative overflow-hidden rounded-3xl border border-[rgba(255,138,76,.4)] p-6 sm:p-7" style={{ background: 'linear-gradient(160deg, rgba(255,90,15,.16), rgba(255,255,255,.02))' }}>
+              <span className="a-spin pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full border border-dashed" style={{ borderColor: 'rgba(255,138,76,.3)' }} aria-hidden />
+              <span className="relative grid h-11 w-11 place-items-center rounded-xl text-[#07142b]" style={{ background: 'var(--gold-grad)' }}>
                 <Users size={21} aria-hidden />
               </span>
               <h3 className="relative mt-4 text-xl font-bold leading-snug text-[var(--text)]">{t('onsite.title')}</h3>
               <p className="relative mt-2 text-sm leading-relaxed text-[var(--muted)]">{t('onsite.desc')}</p>
 
               <ol className="relative mt-6 space-y-5">
-                <span className="absolute bottom-3 left-[17px] top-3 w-px bg-[rgba(240,217,160,.3)]" aria-hidden />
+                <span className="absolute bottom-3 left-[17px] top-3 w-px bg-[rgba(255,138,76,.3)]" aria-hidden />
                 {[[Users, 's1'], [PencilRuler, 's2'], [Rocket, 's3']].map(([I, k]) => (
                   <li key={k} className="relative flex gap-4">
-                    <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[rgba(240,217,160,.6)] bg-[#0e1322] text-[var(--gold-1)]">
+                    <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[rgba(255,138,76,.6)] bg-[#0c1a33] text-[var(--gold-1)]">
                       <I size={16} aria-hidden />
                     </span>
                     <span>
@@ -138,10 +138,10 @@ export default function Contact() {
                   </li>
                 ))}
               </ol>
-              <p className="relative mt-6 border-t border-[rgba(240,217,160,.2)] pt-4 text-xs leading-relaxed text-[var(--muted)]">{t('onsite.note')}</p>
+              <p className="relative mt-6 border-t border-[rgba(255,138,76,.2)] pt-4 text-xs leading-relaxed text-[var(--muted)]">{t('onsite.note')}</p>
             </div>
 
-            <button type="button" onClick={() => setTrackOpen(true)} className="flex w-full items-center justify-between rounded-2xl border border-[var(--line)] bg-white/[0.03] px-5 py-4 text-left font-semibold leading-snug text-[var(--text)] transition-colors hover:border-[rgba(240,217,160,.5)] hover:bg-white/[0.06]">
+            <button type="button" onClick={() => setTrackOpen(true)} className="flex w-full items-center justify-between rounded-2xl border border-[var(--line)] bg-white/[0.03] px-5 py-4 text-left font-semibold leading-snug text-[var(--text)] transition-colors hover:border-[rgba(255,138,76,.5)] hover:bg-white/[0.06]">
               <span className="flex items-center gap-3"><Search size={18} className="text-[var(--gold-1)]" aria-hidden />{t('track.open')}</span>
               <ArrowUpRight size={18} className="text-[var(--muted)]" aria-hidden />
             </button>
@@ -151,7 +151,7 @@ export default function Contact() {
           <div className="glass rounded-3xl p-6 sm:p-9">
             {doneId ? (
               <div className="a-rise py-10 text-center">
-                <span className="a-pop mx-auto grid h-16 w-16 place-items-center rounded-full text-[#1a1204]" style={{ background: 'var(--gold-grad)' }}><Check size={30} /></span>
+                <span className="a-pop mx-auto grid h-16 w-16 place-items-center rounded-full text-[#07142b]" style={{ background: 'var(--gold-grad)' }}><Check size={30} /></span>
                 <h2 className="mt-6 text-2xl font-extrabold leading-snug text-[var(--text)]">{t('done.title')}</h2>
                 <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[var(--muted)]">{t('done.sub')}</p>
                 <p className="mt-8 text-xs text-[var(--muted)]">{t('done.id')}</p>
@@ -212,7 +212,7 @@ export default function Contact() {
                   </label>
 
                   {form.scopeSummary && (
-                    <p className="rounded-xl border border-[rgba(240,217,160,.35)] bg-[#c9973f]/10 p-3.5 text-sm leading-relaxed text-[var(--text)]">
+                    <p className="rounded-xl border border-[rgba(255,138,76,.35)] bg-[#ff5a0f]/10 p-3.5 text-sm leading-relaxed text-[var(--text)]">
                       <span className="font-semibold text-[var(--gold-1)]">{t('form.fromScope')}</span> {form.scopeSummary}
                     </p>
                   )}
@@ -224,9 +224,9 @@ export default function Contact() {
                   </label>
 
                   {/* on-site request */}
-                  <div className={`rounded-2xl border p-4 transition-colors ${form.onsite ? 'border-[rgba(240,217,160,.6)] bg-[#c9973f]/10' : 'border-[var(--line)] bg-white/[0.02]'}`}>
+                  <div className={`rounded-2xl border p-4 transition-colors ${form.onsite ? 'border-[rgba(255,138,76,.6)] bg-[#ff5a0f]/10' : 'border-[var(--line)] bg-white/[0.02]'}`}>
                     <label className="flex cursor-pointer items-start gap-3 text-sm leading-snug text-[var(--text)]">
-                      <input type="checkbox" checked={form.onsite} onChange={set('onsite')} className="mt-0.5 h-4 w-4 accent-[#f0d9a0]" />
+                      <input type="checkbox" checked={form.onsite} onChange={set('onsite')} className="mt-0.5 h-4 w-4 accent-[#ff8a4c]" />
                       <span>{t('form.onsite')}</span>
                     </label>
                     {form.onsite && (
@@ -240,7 +240,7 @@ export default function Contact() {
                   <input type="text" name="website" value={form.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
 
                   <label className="flex cursor-pointer items-start gap-3 text-sm leading-snug text-[var(--muted)]">
-                    <input type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-4 w-4 accent-[#f0d9a0]" />
+                    <input type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-4 w-4 accent-[#ff8a4c]" />
                     <span>
                       {t('form.consent')} (<Link to="/privacy-policy" className="text-[var(--gold-1)] underline underline-offset-4">{t('footer.privacy')}</Link>) *
                     </span>

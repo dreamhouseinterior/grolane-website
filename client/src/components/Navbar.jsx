@@ -16,16 +16,8 @@ const LINKS = [
 /* Grolane monogram: swap for your real logo SVG when you have it */
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5 group" aria-label="Grolane home">
-      <span
-        className="grid place-items-center h-9 w-9 rounded-xl text-[#1a1204] font-heading font-extrabold text-lg"
-        style={{ background: 'var(--gold-grad)' }}
-      >
-        G
-      </span>
-      <span className="font-heading font-extrabold text-xl tracking-tight text-[var(--text)]">
-        Grolane
-      </span>
+    <Link to="/" className="flex items-center" aria-label="Grolane home">
+      <img src="/logo/grolane-logo-light.png" alt="Grolane" width="122" height="40" className="h-8 w-auto sm:h-10" />
     </Link>
   );
 }
@@ -115,7 +107,7 @@ export default function Navbar() {
         aria-label="Main"
         className={`mx-auto max-w-7xl flex items-center justify-between gap-3 rounded-full border px-3 sm:px-4 h-16 transition-all duration-300 ${
           scrolled
-            ? 'border-white/15 bg-[#0e1322]/90 backdrop-blur-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,.8)]'
+            ? 'border-white/15 bg-[#0c1a33]/90 backdrop-blur-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,.8)]'
             : 'border-[var(--line)] bg-white/[0.03] backdrop-blur-md'
         }`}
       >

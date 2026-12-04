@@ -15,12 +15,15 @@ export default function Footer() {
       {/* CTA band */}
       {pathname !== '/contact' && (
         <div className="mx-auto max-w-7xl px-5 pt-20">
-          <div className="mesh relative overflow-hidden rounded-[2rem] border border-[rgba(240,217,160,.28)] px-8 py-14 text-center sm:px-16">
-            <span className="a-spin pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-dashed" style={{ borderColor: 'rgba(240,217,160,.25)' }} aria-hidden />
-            <span className="a-spin pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full border border-dashed" style={{ borderColor: 'rgba(240,217,160,.15)', animationDirection: 'reverse' }} aria-hidden />
+          <div className="mesh relative overflow-hidden rounded-[2rem] border border-[rgba(255,138,76,.28)] px-8 py-14 text-center sm:px-16">
+            <span className="a-spin pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-dashed" style={{ borderColor: 'rgba(255,138,76,.25)' }} aria-hidden />
+            <span className="a-spin pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full border border-dashed" style={{ borderColor: 'rgba(255,138,76,.15)', animationDirection: 'reverse' }} aria-hidden />
             <h2 className="relative mx-auto max-w-3xl text-3xl font-extrabold leading-tight text-[var(--text)] sm:text-4xl">{t('footer.ctaTitle')}</h2>
-            <Link to="/contact" className="btn-gold relative mt-9 inline-flex items-center gap-2 rounded-full px-8 py-4 leading-snug">
+            {/* <Link to="/contact" className="btn-gold relative mt-9 inline-flex items-center gap-2 rounded-full px-8 py-4 leading-snug">
               {t('footer.ctaBtn')} <ArrowUpRight size={18} aria-hidden />
+            </Link> */}
+            <Link to="/" aria-label="Grolane home">
+              <img src="/logo/grolane-logo-light.png" alt="Grolane" width="183" height="60" className="h-12 w-auto" loading="lazy" />
             </Link>
           </div>
         </div>
@@ -30,7 +33,7 @@ export default function Footer() {
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-12 pt-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" className="flex items-center gap-2.5" aria-label="Grolane home">
-            <span className="grid h-10 w-10 place-items-center rounded-xl font-heading text-lg font-extrabold text-[#1a1204]" style={{ background: 'var(--gold-grad)' }}>G</span>
+            <span className="grid h-10 w-10 place-items-center rounded-xl font-heading text-lg font-extrabold text-[#07142b]" style={{ background: 'var(--gold-grad)' }}>G</span>
             <span className="font-heading text-2xl font-extrabold tracking-tight text-[var(--text)]">Grolane</span>
           </Link>
           <p className="mt-5 font-semibold leading-snug text-[var(--text)]">{t('footer.tagline')}</p>
@@ -39,7 +42,7 @@ export default function Footer() {
           <div className="mt-6 flex flex-wrap gap-2">
             {LANGUAGES.map((l) => (
               <button key={l.code} type="button" onClick={() => setLang(l.code)} aria-pressed={l.code === lang}
-                className={`rounded-full border px-3 py-1.5 text-xs leading-snug transition-colors ${l.code === lang ? 'border-transparent text-[#1a1204]' : 'border-[var(--line)] text-[var(--text)] hover:bg-white/5'}`}
+                className={`rounded-full border px-3 py-1.5 text-xs leading-snug transition-colors ${l.code === lang ? 'border-transparent text-[#07142b]' : 'border-[var(--line)] text-[var(--text)] hover:bg-white/5'}`}
                 style={l.code === lang ? { background: 'var(--gold-grad)' } : undefined}>
                 {l.label}
               </button>
@@ -82,7 +85,7 @@ export default function Footer() {
 
       {/* giant wordmark */}
       <div aria-hidden className="pointer-events-none select-none text-center font-heading font-extrabold leading-[.85]"
-        style={{ fontSize: 'clamp(4.5rem, 20vw, 17rem)', background: 'linear-gradient(180deg, rgba(240,217,160,.30), rgba(240,217,160,0) 85%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
+        style={{ fontSize: 'clamp(4.5rem, 20vw, 17rem)', background: 'linear-gradient(180deg, rgba(255,138,76,.30), rgba(255,138,76,0) 85%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>
         GROLANE
       </div>
 

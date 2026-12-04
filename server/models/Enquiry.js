@@ -27,6 +27,11 @@ const enquirySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+
+enquirySchema.index({ createdAt: -1 });
+enquirySchema.index({ status: 1, createdAt: -1 });
+enquirySchema.index({ followUpDate: 1 });
+
 // Generates GRL-2026-4821 style IDs
 enquirySchema.pre('validate', async function (next) {
   if (this.enquiryId) return next();

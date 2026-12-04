@@ -42,8 +42,8 @@ function Phone() {
     <div className="w-[176px] h-[340px] rounded-[30px] border-4 border-[#1b2236] bg-[#0b1020] p-3 shadow-2xl">
       <div className="mx-auto h-1.5 w-12 rounded-full bg-white/15" />
       <div className="mt-3 rounded-2xl p-3 h-20" style={{ background: 'var(--gold-grad)' }}>
-        <div className="h-2 w-16 rounded bg-[#1a1204]/40" />
-        <div className="mt-2 h-4 w-24 rounded bg-[#1a1204]/60" />
+        <div className="h-2 w-16 rounded bg-[#07142b]/40" />
+        <div className="mt-2 h-4 w-24 rounded bg-[#07142b]/60" />
       </div>
       <div className="mt-3 space-y-2">
         {[1, 2, 3].map((i) => (
@@ -53,7 +53,7 @@ function Phone() {
           </div>
         ))}
       </div>
-      <div className="mt-4 h-9 rounded-xl text-center text-[11px] font-semibold leading-9 text-[#1a1204]" style={{ background: 'var(--gold-grad)' }}>Continue</div>
+      <div className="mt-4 h-9 rounded-xl text-center text-[11px] font-semibold leading-9 text-[#07142b]" style={{ background: 'var(--gold-grad)' }}>Continue</div>
     </div>
   );
 }
@@ -128,7 +128,7 @@ export default function Hero() {
             className="preserve-3d relative mx-auto h-[470px] w-[520px] transition-transform duration-200 ease-out"
             style={{ transform: 'rotateX(var(--rx,6deg)) rotateY(var(--ry,-14deg))' }}
           >
-            <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" style={{ background: 'rgba(201,151,63,.22)', transform: 'translateZ(-80px)' }} />
+            <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" style={{ background: 'rgba(255,90,15,.22)', transform: 'translateZ(-80px)' }} />
             <div className="absolute left-0 top-8" style={{ transform: 'translateZ(0)' }}><Dashboard /></div>
             <div className="absolute right-0 top-0" style={{ transform: 'translateZ(90px)' }}><div className="a-float"><Phone /></div></div>
             <div className="absolute bottom-0 left-8" style={{ transform: 'translateZ(150px)' }}><div className="a-float" style={{ animationDelay: '1.5s' }}><WeekCard /></div></div>

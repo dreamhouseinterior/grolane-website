@@ -54,7 +54,7 @@ export default function EnquiryTracker({ open, onClose, initialId = '' }) {
 
   return (
     <div className="fixed inset-0 z-[80] grid place-items-center bg-black/70 p-4 backdrop-blur-sm" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-labelledby="trk-title" className="a-rise relative w-full max-w-md rounded-3xl border border-[var(--line)] bg-[#0e1322] p-7 shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="trk-title" className="a-rise relative w-full max-w-md rounded-3xl border border-[var(--line)] bg-[#0c1a33] p-7 shadow-2xl">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-[var(--line)] text-[var(--text)] hover:bg-white/5">
           <X size={16} />
         </button>
@@ -85,7 +85,7 @@ export default function EnquiryTracker({ open, onClose, initialId = '' }) {
                 {FLOW.map((s, i) => (
                   <li key={s} className={`flex items-center gap-3 text-sm leading-snug ${i <= idx ? 'text-[var(--text)]' : 'text-white/35'}`}>
                     <span
-                      className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${i < idx ? 'text-[#1a1204]' : i === idx ? 'text-[#1a1204] ring-4 ring-[rgba(240,217,160,.25)]' : 'border border-white/20'}`}
+                      className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${i < idx ? 'text-[#07142b]' : i === idx ? 'text-[#07142b] ring-4 ring-[rgba(255,138,76,.25)]' : 'border border-white/20'}`}
                       style={i <= idx ? { background: 'var(--gold-grad)' } : undefined}
                     >
                       {i <= idx && <Check size={13} />}

@@ -12,7 +12,7 @@ const P1 = () => (
     ].map(([m, side], i) => (
       <div key={i} className={`flex ${side === 'r' ? 'justify-end' : ''}`}>
         <p
-          className={`a-rise max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${side === 'r' ? 'text-[#1a1204]' : 'bg-white/10 text-[var(--text)]'}`}
+          className={`a-rise max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${side === 'r' ? 'text-[#07142b]' : 'bg-white/10 text-[var(--text)]'}`}
           style={{ animationDelay: `${i * 0.8}s`, background: side === 'r' ? 'var(--gold-grad)' : undefined }}
         >{m}</p>
       </div>
@@ -52,28 +52,28 @@ const P3 = () => (
         <rect x={x + 10} y="64" width="80" height="50" rx="3" fill="rgba(255,255,255,.08)" />
         <rect x={x + 10} y="124" width="50" height="8" rx="3" fill="rgba(255,255,255,.16)" />
         <rect x={x + 10} y="140" width="80" height="8" rx="3" fill="rgba(255,255,255,.1)" />
-        <rect x={x + 10} y="170" width="80" height="18" rx="5" fill="rgba(240,217,160,.65)" />
+        <rect x={x + 10} y="170" width="80" height="18" rx="5" fill="rgba(255,138,76,.65)" />
       </g>
     ))}
     {[124, 254].map((x, i) => (
-      <path key={x} d={`M${x} 115 H${x + 20} M${x + 14} 109 L${x + 22} 115 L${x + 14} 121`} fill="none" stroke="#f0d9a0" strokeWidth="2" strokeLinecap="round" className="a-draw" style={{ '--len': 50, animationDelay: `${1.2 + i * 0.5}s` }} />
+      <path key={x} d={`M${x} 115 H${x + 20} M${x + 14} 109 L${x + 22} 115 L${x + 14} 121`} fill="none" stroke="#ff8a4c" strokeWidth="2" strokeLinecap="round" className="a-draw" style={{ '--len': 50, animationDelay: `${1.2 + i * 0.5}s` }} />
     ))}
   </svg>
 );
 
 const P4 = () => (
-  <div className="flex h-full items-center gap-5 pt-1">
-    <div className="a-rise h-[270px] w-[150px] shrink-0 rounded-[26px] border-4 border-[#1b2236] bg-[#0b1020] p-2.5">
+  <div className="flex h-full items-center gap-4 pt-1">
+    <div className="a-rise h-[270px] w-[116px] shrink-0 rounded-[26px] border-4 border-[#1b2236] bg-[#0b1020] p-2.5 sm:w-[150px]">
       <div className="h-16 rounded-xl" style={{ background: 'var(--gold-grad)' }} />
       <div className="mt-2 grid grid-cols-2 gap-2">
         {[1, 2, 3, 4].map((i) => <div key={i} className="a-pop h-14 rounded-lg bg-white/10" style={{ animationDelay: `${0.4 + i * 0.2}s` }} />)}
       </div>
-      <div className="mt-2 h-8 rounded-lg" style={{ background: 'rgba(240,217,160,.7)' }} />
+      <div className="mt-2 h-8 rounded-lg" style={{ background: 'var(--gold-1)', opacity: 0.7 }} />
     </div>
-    <div className="flex-1 space-y-4">
-      <div className="flex gap-2">
-        {['#070a12', '#0e1322', '#c9973f', '#f0d9a0', '#f4f1ea'].map((c, i) => (
-          <i key={c} className="a-pop h-8 w-8 rounded-full border border-white/20" style={{ background: c, animationDelay: `${0.8 + i * 0.15}s` }} />
+    <div className="min-w-0 flex-1 space-y-4">
+      <div className="flex flex-wrap gap-2">
+        {['var(--ink)', 'var(--surface)', 'var(--gold-2)', 'var(--gold-1)', 'var(--text)'].map((c, i) => (
+          <i key={i} className="a-pop h-7 w-7 shrink-0 rounded-full border border-white/20" style={{ background: c, animationDelay: `${0.8 + i * 0.15}s` }} />
         ))}
       </div>
       <div className="a-rise space-y-2" style={{ animationDelay: '1.6s' }}>
@@ -90,7 +90,7 @@ const P5 = () => (
       <i className="block h-2 w-1/3 rounded bg-white/30" />
       {[100, 92, 96, 60].map((w, i) => <i key={i} className="mt-3 block h-1.5 rounded bg-white/12" style={{ width: `${w}%` }} />)}
       <svg viewBox="0 0 240 70" className="mt-4 h-16 w-full">
-        <path d="M10 45 C30 5, 50 65, 70 30 S110 20, 130 40 S170 10, 200 35" fill="none" stroke="#f0d9a0" strokeWidth="2.5" strokeLinecap="round" className="a-draw" style={{ '--len': 320, animationDelay: '.5s', animationDuration: '2s' }} />
+        <path d="M10 45 C30 5, 50 65, 70 30 S110 20, 130 40 S170 10, 200 35" fill="none" stroke="#ff8a4c" strokeWidth="2.5" strokeLinecap="round" className="a-draw" style={{ '--len': 320, animationDelay: '.5s', animationDuration: '2s' }} />
       </svg>
     </div>
     <div className="a-pop absolute bottom-3 right-3 flex -rotate-6 items-center gap-1.5 rounded-lg border-2 border-[var(--gold-1)] px-3 py-1.5 text-sm font-bold text-[var(--gold-1)]" style={{ animationDelay: '2.6s' }}>
@@ -101,14 +101,14 @@ const P5 = () => (
 
 const P6 = () => (
   <div className="space-y-4 pt-1">
-    <div className="rounded-xl bg-[#070a12] p-4 font-mono text-[11px]">
-      {[[60, '#f0d9a0'], [80, '#9aa3b8'], [45, '#c9973f'], [70, '#9aa3b8'], [55, '#f0d9a0']].map(([w, c], i) => (
+    <div className="rounded-xl bg-[#050e1f] p-4 font-mono text-[11px]">
+      {[[60, '#ff8a4c'], [80, '#9fb0cc'], [45, '#ff5a0f'], [70, '#9fb0cc'], [55, '#ff8a4c']].map(([w, c], i) => (
         <div key={i} className="a-grow mb-2 h-2 rounded" style={{ width: `${w}%`, background: c, opacity: 0.8, animationDelay: `${i * 0.35}s` }} />
       ))}
     </div>
     <div className="flex gap-2">
       {['W1', 'W2', 'W3', 'W4'].map((w, i) => (
-        <span key={w} className="a-pop rounded-full px-3 py-1 text-xs font-semibold" style={{ animationDelay: `${1.5 + i * 0.2}s`, background: i < 3 ? 'var(--gold-grad)' : 'transparent', color: i < 3 ? '#1a1204' : '#9aa3b8', border: i < 3 ? 'none' : '1px dashed rgba(255,255,255,.3)' }}>{w}</span>
+        <span key={w} className="a-pop rounded-full px-3 py-1 text-xs font-semibold" style={{ animationDelay: `${1.5 + i * 0.2}s`, background: i < 3 ? 'var(--gold-grad)' : 'transparent', color: i < 3 ? '#07142b' : '#9fb0cc', border: i < 3 ? 'none' : '1px dashed rgba(255,255,255,.3)' }}>{w}</span>
       ))}
     </div>
     <div className="h-2 rounded bg-white/10"><div className="a-grow h-2 w-3/4 rounded" style={{ background: 'var(--gold-grad)', animationDelay: '1.4s' }} /></div>
@@ -120,7 +120,7 @@ const P7 = () => (
     {['Login & signup', 'Payment flow', 'API responses', 'Phone & tablet sizes', 'Slow network'].map((x, i) => (
       <li key={x} className="a-rise flex items-center justify-between rounded-xl bg-white/[0.05] px-4 py-2.5 text-sm text-[var(--text)]" style={{ animationDelay: `${i * 0.5}s` }}>
         {x}
-        <span className="a-pop grid h-6 w-6 place-items-center rounded-full text-[#1a1204]" style={{ background: 'var(--gold-grad)', animationDelay: `${i * 0.5 + 0.4}s` }}><Check size={14} /></span>
+        <span className="a-pop grid h-6 w-6 place-items-center rounded-full text-[#07142b]" style={{ background: 'var(--gold-grad)', animationDelay: `${i * 0.5 + 0.4}s` }}><Check size={14} /></span>
       </li>
     ))}
   </ul>
@@ -130,16 +130,16 @@ const P8 = () => (
   <div className="flex h-full flex-col items-center justify-center gap-5">
     <div className="a-float">
       <svg viewBox="0 0 100 140" className="h-36">
-        <defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f4f1ea" /><stop offset="1" stopColor="#9aa3b8" /></linearGradient></defs>
+        <defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f4f6fb" /><stop offset="1" stopColor="#9fb0cc" /></linearGradient></defs>
         <path d="M50 8 C70 30 74 70 66 100 H34 C26 70 30 30 50 8Z" fill="url(#rk)" />
-        <circle cx="50" cy="52" r="9" fill="#0e1322" stroke="#f0d9a0" strokeWidth="2" />
-        <path d="M34 80 L16 108 L34 100Z M66 80 L84 108 L66 100Z" fill="#c9973f" />
-        <path d="M42 104 Q50 144 58 104Z" fill="#f0d9a0" />
+        <circle cx="50" cy="52" r="9" fill="#0c1a33" stroke="#ff8a4c" strokeWidth="2" />
+        <path d="M34 80 L16 108 L34 100Z M66 80 L84 108 L66 100Z" fill="#ff5a0f" />
+        <path d="M42 104 Q50 144 58 104Z" fill="#ff8a4c" />
       </svg>
     </div>
     <div className="flex gap-2">
       {[['Web', Globe], ['Android', Smartphone], ['iOS', Smartphone]].map(([n, I], i) => (
-        <span key={n} className="a-pop flex items-center gap-1.5 rounded-full border border-[rgba(240,217,160,.5)] px-3 py-1.5 text-xs font-semibold text-[var(--gold-1)]" style={{ animationDelay: `${0.5 + i * 0.25}s` }}>
+        <span key={n} className="a-pop flex items-center gap-1.5 rounded-full border border-[rgba(255,138,76,.5)] px-3 py-1.5 text-xs font-semibold text-[var(--gold-1)]" style={{ animationDelay: `${0.5 + i * 0.25}s` }}>
           <I size={13} /> {n} · Live
         </span>
       ))}
@@ -191,9 +191,9 @@ export default function Process() {
         <h2 className="max-w-2xl text-3xl sm:text-4xl font-extrabold leading-tight text-[var(--text)]">{t('process.title')}</h2>
         <p className="mt-4 max-w-xl leading-relaxed text-[var(--muted)]">{t('process.intro')}</p>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.05fr]">
+        <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[1fr_1.05fr]">
           {/* steps */}
-          <div className="relative pl-7 lg:pl-9">
+          <div className="relative min-w-0 pl-7 lg:pl-9">
             <div className="absolute bottom-0 left-0 top-0 w-px bg-white/10">
               <div className="w-px transition-all duration-700" style={{ height: `${(active / 8) * 100}%`, background: 'var(--gold-grad)' }} />
             </div>
@@ -216,7 +216,7 @@ export default function Process() {
           <div className="hidden lg:block">
             <div className="sticky top-28 grid h-[440px] place-items-center" style={{ perspective: '1500px' }}>
               <div className="preserve-3d relative" style={{ transform: 'rotateY(-12deg) rotateX(5deg)' }}>
-                <div className="absolute -inset-10 rounded-full blur-3xl" style={{ background: 'rgba(201,151,63,.14)', transform: 'translateZ(-90px)' }} />
+                <div className="absolute -inset-10 rounded-full blur-3xl" style={{ background: 'rgba(255,90,15,.14)', transform: 'translateZ(-90px)' }} />
                 <div className="absolute inset-0 rounded-3xl border border-[var(--line)] bg-white/[0.03]" style={{ transform: 'translateZ(-60px) translate(28px,24px)' }} />
                 <div className="absolute inset-0 rounded-3xl border border-[var(--line)] bg-white/[0.04]" style={{ transform: 'translateZ(-30px) translate(14px,12px)' }} />
                 <div className="a-float">
