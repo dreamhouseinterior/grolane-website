@@ -30,6 +30,7 @@ jobs:
         working-directory: client
         run: npm run build
 
+      
       - name: Configure SSH
         env:
           EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
@@ -37,16 +38,29 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
+
           printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/grolane_key
           chmod 600 ~/.ssh/grolane_key
 
-          ssh-keyscan -t ed25519 "$EC2_HOST" > ~/.ssh/known_hosts
+          echo "Checking EC2 host: $EC2_HOST"
 
-          ACTUAL=$(ssh-keygen -lf ~/.ssh/known_hosts | awk '{print $2}')
+          ssh-keyscan -T 10 -t ed25519 "$EC2_HOST" 2>/dev/null > ~/.ssh/known_hosts
+
+          if [ ! -s ~/.ssh/known_hosts ]; then
+            echo "ERROR: Could not retrieve EC2 SSH host key"
+            exit 1
+          fi
+
+          echo "Retrieved EC2 host fingerprint:"
+          ssh-keygen -lf ~/.ssh/known_hosts
+
+          ACTUAL=$(ssh-keygen -lf ~/.ssh/known_hosts | awk 'NR==1 {print $2}')
           EXPECTED="SHA256:S143LdbCtWfWu9pvB/I/nCkJp29D2y1jRLBzl+zAjEw"
 
           if [ "$ACTUAL" != "$EXPECTED" ]; then
-            echo "EC2 host fingerprint verification failed"
+            echo "ERROR: EC2 host fingerprint mismatch"
+            echo "Expected: $EXPECTED"
+            echo "Received: $ACTUAL"
             exit 1
           fi
 
@@ -70,11 +84,10 @@ jobs:
           EC2_HOST: ${{ secrets.EC2_HOST }}
           EC2_USER: ${{ secrets.EC2_USER }}
         run: |
-          ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            "$EC2_USER@$EC2_HOST" "mkdir -p /tmp/grolane-dist"
-
+		ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+  "$EC2_USER@$EC2_HOST" "mkdir -p /tmp/grolane-dist"
           rsync -az \
-            -e "ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            -e "ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes" \
             client/dist/ \
             "$EC2_USER@$EC2_HOST:/tmp/grolane-dist/"
 
@@ -83,6 +96,6 @@ jobs:
           EC2_HOST: ${{ secrets.EC2_HOST }}
           EC2_USER: ${{ secrets.EC2_USER }}
         run: |
-          ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+          ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes \
             "$EC2_USER@$EC2_HOST" \
             "cd /home/ubuntu/grolane-website/server && npm ci --omit=dev && sudo rsync -a --delete /tmp/grolane-dist/ /var/www/grolane/ && pm2 restart grolane-api && curl -fsS https://grolane.in/api/health"
