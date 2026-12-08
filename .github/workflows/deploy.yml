@@ -12,9 +12,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout GitHub repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -22,15 +24,17 @@ jobs:
           cache: npm
           cache-dependency-path: client/package-lock.json
 
+      # 3. Install frontend dependencies
       - name: Install frontend dependencies
         working-directory: client
         run: npm ci
 
+      # 4. Build React frontend
       - name: Build frontend
         working-directory: client
         run: npm run build
 
-      
+      # 5. Configure SSH and verify EC2 fingerprint
       - name: Configure SSH
         env:
           EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
@@ -44,7 +48,7 @@ jobs:
 
           echo "Checking EC2 host: $EC2_HOST"
 
-          ssh-keyscan -T 10 -t ed25519 "$EC2_HOST" 2>/dev/null > ~/.ssh/known_hosts
+          ssh-keyscan -T 10 -t ed25519 "$EC2_HOST" 2>/dev/null > ~/.ssh/known_hosts || true
 
           if [ ! -s ~/.ssh/known_hosts ]; then
             echo "ERROR: Could not retrieve EC2 SSH host key"
@@ -66,6 +70,7 @@ jobs:
 
           echo "EC2 host fingerprint verified"
 
+      # 6. Deploy backend files
       - name: Deploy backend
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
@@ -79,23 +84,26 @@ jobs:
             server/ \
             "$EC2_USER@$EC2_HOST:/home/ubuntu/grolane-website/server/"
 
+      # 7. Deploy frontend build
       - name: Deploy frontend
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
           EC2_USER: ${{ secrets.EC2_USER }}
         run: |
-		ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-  "$EC2_USER@$EC2_HOST" "mkdir -p /tmp/grolane-dist"
+          ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            "$EC2_USER@$EC2_HOST" "mkdir -p /tmp/grolane-dist"
+
           rsync -az \
-            -e "ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes" \
+            -e "ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
             client/dist/ \
             "$EC2_USER@$EC2_HOST:/tmp/grolane-dist/"
 
+      # 8. Install backend dependencies, publish frontend and restart API
       - name: Restart backend and publish frontend
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
           EC2_USER: ${{ secrets.EC2_USER }}
         run: |
-          ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes \
+          ssh -i ~/.ssh/grolane_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             "$EC2_USER@$EC2_HOST" \
             "cd /home/ubuntu/grolane-website/server && npm ci --omit=dev && sudo rsync -a --delete /tmp/grolane-dist/ /var/www/grolane/ && pm2 restart grolane-api && curl -fsS https://grolane.in/api/health"
