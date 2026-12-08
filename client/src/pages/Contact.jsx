@@ -6,8 +6,9 @@ import { LANGUAGES } from '../i18n/translations.js';
 import { COMPANY } from '../config/company.js';
 import { api } from '../utils/api.js';
 import EnquiryTracker from '../components/EnquiryTracker.jsx';
+import { PROJECT_TYPES } from '../data/projectTypes.js';
 
-const TYPES = ['Mobile Application', 'Web Application', 'Business Website', 'CRM / ERP Software', 'Fintech Application', 'E-commerce Platform', 'Custom Software', 'Other / New Idea'];
+// const TYPES = ['Mobile Application', 'Web Application', 'Business Website', 'CRM / ERP Software', 'Fintech Application', 'E-commerce Platform', 'Custom Software', 'Other / New Idea'];
 const BUDGETS = ['Not decided yet', 'Below ₹50,000', '₹50,000–₹1,00,000', '₹1,00,000–₹3,00,000', '₹3,00,000–₹5,00,000', 'Above ₹5,00,000', 'Prefer to discuss'];
 const LANG_OPTIONS = [...LANGUAGES.map((l) => l.name), 'Other'];
 
@@ -46,7 +47,7 @@ export default function Contact() {
   const { state } = useLocation();
   const [form, setForm] = useState({
     name: '', countryCode: '+91', phone: '', email: '', preferredLanguage: current.name, customLanguage: '',
-    projectType: state?.projectType || '', budget: 'Not decided yet', idea: '', scopeSummary: state?.scopeSummary || '',
+    projectTypes: state?.projectType ? [state.projectType] : [], budget: 'Not decided yet', idea: '', scopeSummary: state?.scopeSummary || '',
     onsite: false, onsiteCity: '', consent: false, website: '', // "website" = honeypot
   });
   const [loading, setLoading] = useState(false);
@@ -57,10 +58,15 @@ export default function Contact() {
   useEffect(() => setForm((f) => ({ ...f, preferredLanguage: current.name })), [current]);
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
+  const toggleType = (x) => setForm((f) => ({
+  ...f,
+  projectTypes: f.projectTypes.includes(x) ? f.projectTypes.filter((y) => y !== x) : [...f.projectTypes, x],
+}));
 
   async function submit(e) {
     e.preventDefault();
     if (loading) return;
+    if (!form.projectTypes.length) { setError(t('form.typeRequired')); return; }
     setLoading(true);
     setError('');
     try {
@@ -187,7 +193,7 @@ export default function Contact() {
                     <input className={inp} type="email" value={form.email} onChange={set('email')} required autoComplete="email" />
                   </label>
 
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  {/* <div className="grid gap-5 sm:grid-cols-2">
                     <label className={lbl}>{t('form.language')}
                       <select className={inp} value={form.preferredLanguage} onChange={set('preferredLanguage')}>
                         {LANG_OPTIONS.map((l) => <option key={l}>{l}</option>)}
@@ -199,7 +205,34 @@ export default function Contact() {
                         {TYPES.map((x) => <option key={x}>{x}</option>)}
                       </select>
                     </label>
-                  </div>
+                  </div> */}
+                  <label className={lbl}>{t('form.language')}
+  <select className={inp} value={form.preferredLanguage} onChange={set('preferredLanguage')}>
+    {LANG_OPTIONS.map((l) => <option key={l}>{l}</option>)}
+  </select>
+</label>
+
+<fieldset>
+  <legend className={lbl}>{t('form.type')} * <span className="font-normal text-[var(--muted)]">({t('form.typeHint')})</span></legend>
+  <div className="mt-2 flex flex-wrap gap-2">
+    {PROJECT_TYPES.map((x) => {
+      const on = form.projectTypes.includes(x);
+      return (
+        <button
+          key={x}
+          type="button"
+          role="checkbox"
+          aria-checked={on}
+          onClick={() => toggleType(x)}
+          className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm leading-snug transition-colors ${on ? 'border-transparent font-semibold text-[var(--ink)]' : 'border-[var(--line)] text-[var(--text)] hover:bg-white/5'}`}
+          style={on ? { background: 'var(--gold-grad)' } : undefined}
+        >
+          {on && <Check size={14} aria-hidden />}{x}
+        </button>
+      );
+    })}
+  </div>
+</fieldset>
 
                   {form.preferredLanguage === 'Other' && (
                     <label className={lbl}>{t('form.otherLang')}
