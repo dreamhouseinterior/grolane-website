@@ -16,13 +16,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Authenticate with AWS using GitHub OIDC
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::922597443674:role/Grolane-GitHub-Actions-Role
           aws-region: ap-south-1
 
-      - name: Deploy through AWS Systems Manager
+      # 2. Deploy using AWS Systems Manager
+      - name: Deploy Grolane through SSM
         shell: bash
         run: |
           set -euo pipefail
@@ -33,27 +35,89 @@ jobs:
 
           APP_DIR="/home/ubuntu/grolane-website"
 
+          echo "Starting Grolane deployment..."
+
+          # Update application code and install dependencies
           sudo -u ubuntu -H bash -lc "
             set -e
             cd '$APP_DIR'
+
+            echo 'Pulling latest GitHub changes...'
             git fetch origin main
             git reset --hard origin/main
+
+            echo 'Installing frontend dependencies...'
             npm ci --prefix client
+
+            echo 'Building frontend...'
             npm run build --prefix client
+
+            echo 'Installing backend dependencies...'
             npm ci --omit=dev --prefix server
           "
+
+          # Publish frontend build
+          echo "Publishing frontend files..."
 
           rsync -a --delete \
             "$APP_DIR/client/dist/" \
             /var/www/grolane/
 
+          # Restart backend
+          echo "Restarting Grolane API..."
+
           sudo -u ubuntu -H bash -lc "pm2 restart grolane-api"
 
-          curl -fsS https://grolane.in/api/health
+          # Check local backend health
+          echo "Waiting for local backend..."
+
+          LOCAL_HEALTHY=0
+
+          for attempt in $(seq 1 12); do
+            if curl -fsS http://127.0.0.1:5000/api/health; then
+              echo ""
+              echo "Local backend is healthy."
+              LOCAL_HEALTHY=1
+              break
+            fi
+
+            echo "Local health attempt $attempt failed. Retrying..."
+            sleep 5
+          done
+
+          if [ "$LOCAL_HEALTHY" -ne 1 ]; then
+            echo "ERROR: Local backend did not become healthy."
+            exit 1
+          fi
+
+          # Check public HTTPS endpoint
+          echo "Checking public HTTPS endpoint..."
+
+          PUBLIC_HEALTHY=0
+
+          for attempt in $(seq 1 12); do
+            if curl -fsS https://grolane.in/api/health; then
+              echo ""
+              echo "Grolane deployment successful!"
+              PUBLIC_HEALTHY=1
+              break
+            fi
+
+            echo "Public health attempt $attempt failed. Retrying..."
+            sleep 5
+          done
+
+          if [ "$PUBLIC_HEALTHY" -ne 1 ]; then
+            echo "ERROR: Public HTTPS health check failed."
+            exit 1
+          fi
+
           SCRIPT
 
+          # Encode deployment script
           COMMAND_SCRIPT=$(base64 -w 0 deploy.sh)
 
+          # Send deployment command to EC2
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "i-05c12c3beae3b2178" \
             --document-name "AWS-RunShellScript" \
@@ -64,7 +128,9 @@ jobs:
 
           echo "Deployment command: $COMMAND_ID"
 
-          for attempt in $(seq 1 30); do
+          # Wait for deployment completion
+          for attempt in $(seq 1 40); do
+
             STATUS=$(aws ssm get-command-invocation \
               --command-id "$COMMAND_ID" \
               --instance-id "i-05c12c3beae3b2178" \
@@ -74,27 +140,30 @@ jobs:
             echo "Deployment status: $STATUS"
 
             if [ "$STATUS" = "Success" ]; then
+
               aws ssm get-command-invocation \
                 --command-id "$COMMAND_ID" \
                 --instance-id "i-05c12c3beae3b2178" \
                 --query "StandardOutputContent" \
                 --output text
+
+              echo "Grolane deployment completed successfully!"
               exit 0
             fi
 
             if [[ "$STATUS" == "Failed" || "$STATUS" == "Cancelled" || "$STATUS" == "TimedOut" ]]; then
+
               aws ssm get-command-invocation \
                 --command-id "$COMMAND_ID" \
                 --instance-id "i-05c12c3beae3b2178" \
                 --query "{Status:Status,Output:StandardOutputContent,Error:StandardErrorContent}" \
                 --output json
+
               exit 1
             fi
 
             sleep 10
           done
 
-          echo "Timed out waiting for deployment."
+          echo "ERROR: Timed out waiting for deployment."
           exit 1
-
-
