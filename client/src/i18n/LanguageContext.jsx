@@ -1,21 +1,20 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { translations, LANGUAGES } from './translations.js';
+import { createContext, useContext, useMemo } from 'react';
+import { translations } from './translations.js';
+import { overrides } from './overrides.js';
 
+// The site is English only. This keeps the same t('key') helper so every page keeps working,
+// and merges the newer copy (overrides.js) over the older text.
+Object.assign(translations.en, overrides.en);
+
+const current = { code: 'en', label: 'English', name: 'English' };
 const LanguageContext = createContext(null);
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(() => localStorage.getItem('grolane_lang') || 'en');
-
-  useEffect(() => {
-    localStorage.setItem('grolane_lang', lang);
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  // t('key') -> selected language, falls back to English, then to the key itself
-  const t = useCallback((key) => translations[lang]?.[key] ?? translations.en[key] ?? key, [lang]);
-  const current = LANGUAGES.find((l) => l.code === lang);
-
-  return <LanguageContext.Provider value={{ lang, setLang, t, current }}>{children}</LanguageContext.Provider>;
+  const value = useMemo(
+    () => ({ lang: 'en', setLang: () => {}, current, t: (key) => translations.en[key] ?? key }),
+    []
+  );
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export const useLang = () => useContext(LanguageContext);

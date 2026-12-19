@@ -1,19 +1,18 @@
-// English only on purpose: legal wording should be reviewed by your lawyer before it is translated.
+// English only. Have your lawyer review the wording before launch.
 // Update this date whenever you change the text.
-export const LEGAL_UPDATED = '4 December 2026';
+export const LEGAL_UPDATED = '17 December 2026';
 
 // Each section: h = heading, p = paragraphs, ul = bullet list (optional)
 export const PRIVACY = {
   title: 'Privacy Policy',
   intro: 'This policy explains what personal information Grolane collects when you use this website or send us an enquiry, how we use it, and the choices you have.',
   sections: [
-    { h: 'Who we are', p: ['Grolane ("we", "us") is a software development company. This policy applies to the website grolane.in and the enquiry and tracking features on it.'] },
+    { h: 'Who we are', p: ['Grolane ("we", "us") is a software development team. This policy applies to the website grolane.in and the enquiry and tracking features on it.'] },
     {
       h: 'Information we collect',
       p: ['When you send us an enquiry we collect only what you choose to enter:'],
       ul: [
         'Your name, phone or WhatsApp number and email address.',
-        'Your preferred communication language.',
         'What you would like to build, your budget range (optional) and the description of your idea.',
         'Any scope summary created with our Quick Project Scope Builder, and whether you would like our team to work at your location.',
         'A record that you accepted this policy.',
@@ -21,12 +20,11 @@ export const PRIVACY = {
       ],
     },
     { h: 'Technical information', p: ['Our web server keeps standard logs (such as IP address, browser type and the pages requested) for security, spam prevention and troubleshooting. We use your IP address to limit repeated form submissions.', 'At the time of writing this website does not use advertising or analytics trackers. If that changes, we will update this policy first.'] },
-    { h: 'Your language choice', p: ['The language you pick on the website is saved in your own browser (local storage) so the site remembers it. This setting is not sent to us.'] },
     {
       h: 'How we use your information',
       p: ['We use your information to:'],
       ul: [
-        'Respond to your enquiry, in your preferred language where our team can support it.',
+        'Respond to your enquiry.',
         'Prepare quotations and share updates with you.',
         'Show you the status, updates and quotations for your enquiry when you use the tracking page.',
         'Keep internal records and follow up on your enquiry.',
@@ -58,6 +56,7 @@ export const TERMS = {
     },
     { h: 'Enquiries', p: ['Sending an enquiry does not create a contract between you and Grolane. Please give accurate information so that we can reach you. Your Reference ID lets you check the progress of your enquiry, so keep it private.'] },
     { h: 'How we work with you', p: ['Our process is: a conversation about your idea, requirement collection, wireframes, UI/UX design, then your sign-off on the design and a written project agreement. Development begins only after you have approved the finalised design and the agreement.', 'During development we share regular progress updates. Timelines are estimates and depend on timely feedback and approvals from you.'] },
+    { h: 'Working at your location', p: ['Where our team works at your location, the dates, working hours, travel, accommodation and any facilities we need from you (such as workspace and network access) are agreed in writing before the work starts.'] },
     {
       h: 'Quotations',
       p: ['Quotations shown on the tracking page are prepared for your enquiry and show the items, taxes, validity date and terms stated in them.'],

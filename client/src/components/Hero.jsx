@@ -1,118 +1,106 @@
-import { useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, CalendarCheck, Languages, ArrowUpRight, Check } from 'lucide-react';
+import { ShieldCheck, CalendarCheck, Building2, ArrowUpRight, MessageCircle, Check, MapPin } from 'lucide-react';
 import { useLang } from '../i18n/LanguageContext.jsx';
+import { COMPANY } from '../config/company.js';
 
-function Dashboard() {
-  const bars = [38, 62, 48, 80, 58, 92, 70];
+/* ---------- live delivery board: shows the four roles moving work to "Delivered" ---------- */
+const ROLES = { BE: ['Backend', '#7dd3fc'], MOB: ['Mobile', '#fb923c'], QA: ['QA', '#86efac'], PM: ['PM', '#f0abfc'] };
+const TASKS = [
+  ['Login & OTP', 'BE'], ['Order screen', 'MOB'], ['Payment API', 'BE'],
+  ['Stock report', 'MOB'], ['Test plan', 'QA'], ['Sprint plan', 'PM'],
+];
+const START = [2, 1, 1, 0, 0, 0]; // starting column of each task
+
+function DeliveryBoard() {
+  const { t } = useLang();
+  const [pos, setPos] = useState(START);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => {
+      setPos((p) => {
+        const open = p.map((c, i) => [c, i]).filter(([c]) => c < 3);
+        if (!open.length) return START; // everything delivered: start a new sprint
+        open.sort((a, b) => b[0] - a[0] || a[1] - b[1]); // finish what is closest to done
+        const next = [...p];
+        next[open[0][1]] += 1;
+        return next;
+      });
+    }, 1600);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <div className="glass rounded-2xl p-4 w-[400px] h-[250px]">
-      <div className="flex items-center gap-1.5 mb-3">
-        {['#ff5f57', '#febc2e', '#28c840'].map((c) => <i key={c} className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />)}
-        <span className="ml-3 h-2 w-24 rounded bg-white/10" />
+    <div className="glass rounded-3xl p-4 sm:p-5">
+      <div className="flex items-center justify-between">
+        <span className="flex gap-1.5">{['#ff5f57', '#febc2e', '#28c840'].map((c) => <i key={c} className="h-2.5 w-2.5 rounded-full" style={{ background: c }} />)}</span>
+        <span className="eyebrow text-[var(--gold-1)]">{t('board.title')}</span>
       </div>
-      <div className="grid grid-cols-[56px_1fr] gap-3 h-[190px]">
-        <div className="space-y-2">
-          {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="h-6 rounded-md" style={{ background: i === 1 ? 'var(--gold-1)' : 'rgba(255,255,255,.08)' }} />
-          ))}
-        </div>
-        <div className="flex flex-col gap-3">
-          <div className="grid grid-cols-3 gap-2">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="rounded-lg bg-white/[0.06] p-2">
-                <div className="h-1.5 w-8 rounded bg-white/20" />
-                <div className="mt-2 h-3 w-12 rounded bg-white/30" />
+
+      <div className="mt-4 grid grid-cols-4 gap-2" aria-hidden>
+        {[1, 2, 3, 4].map((n, ci) => {
+          const cards = TASKS.filter((_, i) => pos[i] === ci);
+          return (
+            <div key={n} className="min-h-[190px] rounded-xl bg-white/[0.04] p-1.5 sm:p-2">
+              <p className="flex items-center justify-between text-[9px] font-semibold uppercase tracking-wide text-[var(--muted)] sm:text-[10px]">
+                {t(`board.c${n}`)}<span className="rounded-full bg-white/10 px-1.5 text-[var(--text)]">{cards.length}</span>
+              </p>
+              <div className="mt-2 space-y-1.5">
+                {TASKS.map(([title, role], i) => pos[i] === ci && (
+                  <div key={title} className="a-rise rounded-lg border border-white/10 bg-[var(--surface)] p-1.5 sm:p-2">
+                    <p className="text-[10px] font-semibold leading-snug text-[var(--text)] sm:text-[11px]">{title}</p>
+                    <span className="mt-1.5 inline-flex items-center gap-1 text-[9px] leading-none" style={{ color: ROLES[role][1] }}>
+                      <i className="h-1.5 w-1.5 rounded-full" style={{ background: ROLES[role][1] }} />{ROLES[role][0]}
+                      {ci === 3 && <Check size={10} className="ml-auto" />}
+                    </span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className="flex-1 flex items-end gap-2 rounded-lg bg-white/[0.04] p-3">
-            {bars.map((h, i) => (
-              <div key={i} className="flex-1 rounded-t a-growy" style={{ height: `${h}%`, background: 'var(--gold-grad)', animationDelay: `${i * 0.1}s` }} />
-            ))}
-          </div>
-        </div>
+            </div>
+          );
+        })}
       </div>
-    </div>
-  );
-}
 
-function Phone() {
-  return (
-    <div className="w-[176px] h-[340px] rounded-[30px] border-4 border-[#1b2236] bg-[#0b1020] p-3 shadow-2xl">
-      <div className="mx-auto h-1.5 w-12 rounded-full bg-white/15" />
-      <div className="mt-3 rounded-2xl p-3 h-20" style={{ background: 'var(--gold-grad)' }}>
-        <div className="h-2 w-16 rounded bg-[#07142b]/40" />
-        <div className="mt-2 h-4 w-24 rounded bg-[#07142b]/60" />
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--line)] pt-3">
+        <span className="flex items-center gap-1.5 text-xs leading-snug text-[var(--text)]"><MapPin size={14} className="shrink-0 text-[var(--gold-1)]" aria-hidden />{t('board.site')}</span>
       </div>
-      <div className="mt-3 space-y-2">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-2">
-            <span className="h-8 w-8 rounded-lg bg-white/10" />
-            <span className="flex-1 space-y-1.5"><i className="block h-1.5 w-full rounded bg-white/25" /><i className="block h-1.5 w-2/3 rounded bg-white/12" /></span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 h-9 rounded-xl text-center text-[11px] font-semibold leading-9 text-[#07142b]" style={{ background: 'var(--gold-grad)' }}>Continue</div>
-    </div>
-  );
-}
-
-function WeekCard() {
-  return (
-    <div className="glass rounded-2xl p-4 w-[240px]">
-      <p className="text-[11px] font-semibold text-[var(--gold-1)]">Week 3 update</p>
-      <ul className="mt-3 space-y-2 text-[12px] text-[var(--text)]">
-        {['Login screens', 'Order list', 'Payment test'].map((x) => (
-          <li key={x} className="flex items-center gap-2"><Check size={14} className="text-[var(--gold-1)]" />{x}</li>
-        ))}
-      </ul>
-      <div className="mt-4 h-1.5 rounded bg-white/10"><div className="h-1.5 w-3/5 rounded a-grow" style={{ background: 'var(--gold-grad)' }} /></div>
     </div>
   );
 }
 
 export default function Hero() {
   const { t } = useLang();
-  const scene = useRef(null);
-
-  const onMove = (e) => {
-    const r = scene.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    scene.current.style.setProperty('--ry', `${-14 + x * 16}deg`);
-    scene.current.style.setProperty('--rx', `${6 - y * 12}deg`);
-  };
-  const onLeave = () => {
-    scene.current.style.setProperty('--ry', '-14deg');
-    scene.current.style.setProperty('--rx', '6deg');
-  };
+  const wa = COMPANY.whatsapp ? `https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(t('wa.msg'))}` : '';
 
   return (
     <section className="mesh dark-section relative overflow-hidden">
-      <div className="mx-auto max-w-7xl px-5 py-20 lg:py-28 grid lg:grid-cols-[1.05fr_1fr] gap-14 items-center">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-24">
         <div>
           <span className="eyebrow inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/5 px-3.5 py-1.5 text-[var(--gold-1)]">
-            <i className="h-1.5 w-1.5 rounded-full bg-[var(--gold-1)] animate-pulse" />
+            <i className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--gold-1)]" />
             {t('hero.eyebrow')}
           </span>
 
-          <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.1] tracking-tight text-[var(--text)]">
-            {t('hero.title')}
-          </h1>
-          <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[var(--muted)]">{t('hero.desc')}</p>
+          <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.25rem]">{t('hero.title')}</h1>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">{t('hero.desc')}</p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link to="/contact" className="btn-gold inline-flex items-center gap-2 rounded-full px-7 py-3.5 leading-snug">
+            <Link to="/contact" state={{ scopeSummary: 'Requested a free consultation.' }} className="btn-gold inline-flex items-center gap-2 rounded-full px-7 py-3.5 leading-snug">
               {t('hero.cta1')} <ArrowUpRight size={17} aria-hidden />
             </Link>
             <a href="#how-we-work" className="inline-flex items-center rounded-full border border-white/20 px-7 py-3.5 font-semibold leading-snug text-[var(--text)] hover:bg-white/5">
               {t('hero.cta2')}
             </a>
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/50 px-7 py-3.5 font-semibold leading-snug text-[var(--text)] hover:bg-[#25D366]/10">
+                <MessageCircle size={18} className="text-[#25D366]" aria-hidden /> {t('footer.whatsapp')}
+              </a>
+            )}
           </div>
 
-          <ul className="mt-10 grid gap-3 sm:grid-cols-3 max-w-2xl">
-            {[[ShieldCheck, 'hero.b1'], [CalendarCheck, 'hero.b2'], [Languages, 'hero.b3']].map(([Icon, k]) => (
+          <ul className="mt-10 grid max-w-2xl gap-3 sm:grid-cols-3">
+            {[[ShieldCheck, 'hero.b1'], [CalendarCheck, 'hero.b2'], [Building2, 'hero.b3']].map(([Icon, k]) => (
               <li key={k} className="flex items-start gap-2.5 text-sm leading-snug text-[var(--text)]">
                 <Icon size={18} className="mt-0.5 shrink-0 text-[var(--gold-1)]" aria-hidden />{t(k)}
               </li>
@@ -121,64 +109,11 @@ export default function Hero() {
           <p className="mt-8 max-w-md text-sm leading-relaxed text-[var(--muted)]">{t('hero.support')}</p>
         </div>
 
-        {/* 3D product scene (desktop/tablet) */}
-        <div className="hidden md:block" style={{ perspective: '1500px' }} onMouseMove={onMove} onMouseLeave={onLeave}>
-          <div
-            ref={scene}
-            className="preserve-3d relative mx-auto h-[470px] w-[520px] transition-transform duration-200 ease-out"
-            style={{ transform: 'rotateX(var(--rx,6deg)) rotateY(var(--ry,-14deg))' }}
-          >
-            <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" style={{ background: 'rgba(255,90,15,.22)', transform: 'translateZ(-80px)' }} />
-            <div className="absolute left-0 top-8" style={{ transform: 'translateZ(0)' }}><Dashboard /></div>
-            <div className="absolute right-0 top-0" style={{ transform: 'translateZ(90px)' }}><div className="a-float"><Phone /></div></div>
-            <div className="absolute bottom-0 left-8" style={{ transform: 'translateZ(150px)' }}><div className="a-float" style={{ animationDelay: '1.5s' }}><WeekCard /></div></div>
-          </div>
+        <div className="relative">
+          <div className="absolute -inset-6 -z-0 rounded-full blur-3xl" style={{ background: 'rgba(255,138,76,.12)' }} aria-hidden />
+          <div className="relative a-float"><DeliveryBoard /></div>
         </div>
       </div>
     </section>
   );
 }
-
-
-
-
-
-
-
-
-// import { Link } from 'react-router-dom';
-// import { useLang } from '../i18n/LanguageContext.jsx';
-
-// export default function Hero() {
-//   const { t } = useLang();
-//   return (
-//     <section className="mesh dark-section">
-//       <div className="mx-auto max-w-7xl px-4 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
-//         <div>
-//           <p className="font-mono text-xs tracking-wider text-indigo-300">{t('hero.eyebrow')}</p>
-//           <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold leading-tight">{t('hero.title')}</h1>
-//           <p className="mt-5 text-slate-300 max-w-xl">{t('hero.desc')}</p>
-//           <div className="mt-8 flex flex-wrap gap-3">
-//             <Link to="/contact" className="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-lg">{t('hero.cta1')}</Link>
-//             <a href="#how-we-work" className="border border-slate-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/5">{t('hero.cta2')}</a>
-//           </div>
-//           <p className="mt-6 text-sm text-slate-400 max-w-md">{t('hero.support')}</p>
-//         </div>
-
-//         {/* Product showcase: replace with the full interactive component in the next phase */}
-//         <div className="relative h-80 hidden lg:block" aria-hidden>
-//           <div className="absolute right-0 top-0 w-80 rounded-xl border border-slate-700 bg-slate-900/70 p-4">
-//             <p className="font-mono text-xs text-slate-400">Web Dashboard</p>
-//             <div className="mt-3 grid grid-cols-3 gap-2">{[1, 2, 3].map((i) => <div key={i} className="h-12 rounded bg-slate-800" />)}</div>
-//             <div className="mt-3 h-24 rounded bg-gradient-to-r from-indigo-600/40 to-violet-600/40" />
-//           </div>
-//           <div className="absolute left-4 bottom-0 w-56 rounded-xl border border-slate-700 bg-slate-900/90 p-4">
-//             <p className="font-mono text-xs text-slate-400">Week 3 progress</p>
-//             <div className="mt-3 h-2 rounded bg-slate-800"><div className="h-2 w-3/5 rounded bg-indigo-500" /></div>
-//             <p className="mt-2 text-xs text-slate-300">Completed this week · Next week’s plan</p>
-//           </div>
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }

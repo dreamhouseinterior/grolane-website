@@ -3,14 +3,14 @@ import { useLocation } from 'react-router-dom';
 
 const BASE = 'https://grolane.in';
 const META = {
-  '/': ['Grolane | Software Development: Web, Mobile, CRM & Fintech', 'Grolane builds web applications, mobile apps, business websites, CRM/ERP and fintech platforms. Share your idea in your own language and we guide you from design to launch.'],
-  '/about': ['About Grolane | Software Development Team', 'Learn how Grolane works: simple conversations, approved designs before coding, weekly progress updates and a confident launch.'],
-  '/services': ['Services | Web, Mobile, CRM/ERP, Fintech & Custom Software | Grolane', 'Web application development, Android and iOS apps, business websites, CRM and ERP systems, fintech platforms and custom software.'],
-  '/industries': ['Industries | Gold, Fintech, Ride Booking, Logistics, E-commerce | Grolane', 'See the kinds of platforms Grolane builds: gold investment, fintech, ride booking, logistics, rentals, service apps, e-commerce, CRM and sports.'],
+  '/': ['Grolane | Dedicated & On-Site Software Team: Web, Mobile, Backend, QA', 'Grolane is a software development team of backend and mobile engineers, project managers and testers. We work at your location until delivery to build web apps, mobile apps and business systems.'],
+  '/about': ['About Grolane | Software Delivery Team', 'Meet the Grolane delivery team: project manager, backend and mobile engineers and testers working together from requirements to handover.'],
+  '/services': ['Services | Web, Mobile, Backend, QA, Project Management, Cloud | Grolane', 'Web application development, mobile apps, backend and API development, software testing and QA, project management, and cloud deployment from one delivery team.'],
+  '/industries': ['Industries | Retail, Interior, Service, CRM, Fintech, Logistics | Grolane', 'See the kinds of software Grolane builds: retail and showroom billing, interior catalogs and quotations, service businesses, CRM and inventory, fintech, logistics and more.'],
   '/portfolio': ['Our Work | Reference Solutions | Grolane', 'A look at the kinds of digital products Grolane designs and develops for web and mobile.'],
-  '/contact': ['Contact Grolane | Share Your Project Idea', 'Tell us your idea in your own language. No technical knowledge needed. Track your enquiry with your reference ID.'],
+  '/contact': ['Contact Grolane | Discuss Your Software Project', 'Tell us about your project. No technical knowledge needed. Ask for an on-site or dedicated team, and track your enquiry with your reference ID.'],
   '/privacy-policy': ['Privacy Policy | Grolane', 'How Grolane collects, uses and protects the information you share through its website.'],
-  '/terms-and-conditions': ['Terms & Conditions | Grolane', 'Terms for using the Grolane website, sending enquiries, quotations and our design sign-off workflow.'],
+  '/terms-and-conditions': ['Terms & Conditions | Grolane', 'Terms for using the Grolane website, sending enquiries, quotations, on-site work and our design sign-off workflow.'],
 };
 
 function setMeta(attr, key, value) {
